@@ -1,19 +1,23 @@
-# Notify CLI
+# Notify CLI: Slack, email and desktop notifications from your terminal
+
+[![Notify CLI: Slack, email and desktop notifications from your terminal](docs/og-image.png)](https://spacecorps.github.io/Notify-Cli/)
 
 [![Release](https://img.shields.io/github/v/release/SpaceCorps/Notify-Cli?color=blue&label=version)](https://github.com/SpaceCorps/Notify-Cli/releases/latest)
 [![CI](https://github.com/SpaceCorps/Notify-Cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/Notify-Cli/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-online-success)](https://spacecorps.github.io/Notify-Cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A blazing fast, native command-line tool and agent interface for sending notifications across Slack, Email (Gmail REST API), native OS desktop notifications, and modal message boxes. Built in Rust 2024 for developers and autonomous AI workflows.
+**Notify CLI** is a command-line tool that sends notifications to Slack, to email through the Gmail API, to the desktop on macOS, Linux and Windows, and as message boxes that wait for an answer. Use it at the end of a build, in a cron job, or to let an AI agent reach you. It is one native Rust binary.
 
-Originally created as `Notify.Console` by [Niels Bosma](https://github.com/nielsbosma/Notify.Console). Re-architected in Rust under [SpaceCorps](https://github.com/SpaceCorps).
+Originally created as [`Notify.Console`](https://github.com/nielsbosma/Notify.Console) by Niels Bosma and rewritten in Rust by [SpaceCorps](https://github.com/SpaceCorps).
+
+[Install](#installation) · [Quickstart](#quickstart) · [Documentation](https://spacecorps.github.io/Notify-Cli/) · [AI agent guide](https://spacecorps.github.io/Notify-Cli/llms.txt)
 
 ---
 
 ## Highlights
 
-- ⚡ **Sub-3ms Startup**: Compiled as a native static binary with zero runtime dependencies. Cold starts in 1–3 ms.
+- ⚡ **Single Native Binary**: Written in Rust, with no .NET, Node.js or Python runtime to install.
 - 💬 **Slack Webhooks**: Post text messages, custom JSON, or Slack Block Kit components directly to incoming webhooks with channel and username overrides.
 - ✉️ **Gmail REST API**: Send plain text or rich HTML emails with auto-fallback, multiple recipients (To, CC, BCC), attachments (up to 25MB), or draft creation (`--draft`).
 - 🖥️ **Native Desktop Alerts**: Non-blocking desktop toast notifications on macOS (`osascript`), Linux (`notify-send`), and Windows (PowerShell balloon tips).
@@ -33,14 +37,7 @@ cargo install --git https://github.com/SpaceCorps/Notify-Cli --locked
 
 ### Pre-built Standalone Binaries
 
-Download standalone binary archives directly from the [GitHub Releases](https://github.com/SpaceCorps/Notify-Cli/releases/latest) page:
-
-| Platform | Architecture | Binary Package |
-|:---|:---|:---|
-| **macOS** | Apple Silicon (`aarch64`) | [`notify-v1.0.0-aarch64-apple-darwin.tar.gz`](https://github.com/SpaceCorps/Notify-Cli/releases/download/v1.0.0/notify-v1.0.0-aarch64-apple-darwin.tar.gz) |
-| **macOS** | Intel (`x86_64`) | [`notify-v1.0.0-x86_64-apple-darwin.tar.gz`](https://github.com/SpaceCorps/Notify-Cli/releases/download/v1.0.0/notify-v1.0.0-x86_64-apple-darwin.tar.gz) |
-| **Linux** | x86_64 (musl static) | [`notify-v1.0.0-x86_64-unknown-linux-musl.tar.gz`](https://github.com/SpaceCorps/Notify-Cli/releases/download/v1.0.0/notify-v1.0.0-x86_64-unknown-linux-musl.tar.gz) |
-| **Windows**| x64 (MSVC) | [`notify-v1.0.0-x86_64-pc-windows-msvc.zip`](https://github.com/SpaceCorps/Notify-Cli/releases/download/v1.0.0/notify-v1.0.0-x86_64-pc-windows-msvc.zip) |
+Prebuilt binaries are not attached to the current release yet. Install with Cargo for now (Rust 1.89 or later), and check the [releases page](https://github.com/SpaceCorps/Notify-Cli/releases) later.
 
 ---
 
@@ -164,6 +161,19 @@ Notify CLI is designed for first-class autonomous AI agent integration:
 - **Authentication Guide**: [auth.md](https://spacecorps.github.io/Notify-Cli/auth.md)
 - **Pricing & Licensing**: [pricing.md](https://spacecorps.github.io/Notify-Cli/pricing.md)
 - **About & Lineage**: [about.html](https://spacecorps.github.io/Notify-Cli/about.html)
+
+---
+
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [Gmail CLI](https://github.com/SpaceCorps/Gmail-Cli) | Search mail, read threads and messages, fetch attachments, write drafts. |
+| [Bugsink CLI](https://github.com/SpaceCorps/Bugsink-Cli) | Work with the self-hosted Bugsink error tracker. |
+| [Sliplane CLI](https://github.com/SpaceCorps/Sliplane-Cli) | Deploy and manage services on Sliplane cloud hosting. |
+| [open-agents](https://github.com/SpaceCorps/open-agents) | One interface over seven coding-agent CLIs, with memory between runs. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
 
 ---
 
