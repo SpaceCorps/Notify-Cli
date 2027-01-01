@@ -40,7 +40,6 @@ pub enum Command {
         command: AccountsCommand,
     },
 
-
     #[command(name = "agent-readme", about = "Print the agent operating manual in markdown or JSON")]
     AgentReadme,
 }
@@ -177,7 +176,6 @@ pub enum AccountsCommand {
 pub struct AddAccountArgs {
     #[arg(value_name = "NAME", default_value = "default", help = "Account / profile name")]
     pub name: String,
-
 
     #[arg(long = "type", default_value = "slack", help = "Account type (slack or email)")]
     pub account_type: String,
