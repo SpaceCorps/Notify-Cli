@@ -440,7 +440,8 @@
       }
       .nav-links, .header-inner nav { max-width: 100%; }
       .nav-links a, .header-inner nav a { white-space: nowrap; }
-      .install-box code, .code-hero code { min-width: 0; overflow-x: auto; }
+      .install-box { max-width: 100%; }
+      .install-box span:not(.prompt) { overflow-wrap: anywhere; }
       .copy-btn { flex-shrink: 0; }
       table { display: block; max-width: 100%; overflow-x: auto; }
     }
