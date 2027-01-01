@@ -453,7 +453,6 @@ fn test_login_command() {
     let output = env.run(&["login", "--help"]);
     assert_eq!(output.status.code(), Some(0));
 
-
     // 2. Add an account via `notify login`
     let (code, stdout, _) = env.json(&[
         "login",
@@ -467,4 +466,3 @@ fn test_login_command() {
     assert_eq!(stdout["status"], "created");
     assert_eq!(stdout["name"], "ci-alerts");
 }
-
