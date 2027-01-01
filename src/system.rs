@@ -64,7 +64,7 @@ pub fn show_message_box(title: &str, message: &str) -> Result<()> {
     }
 }
 
-#[cfg(any(target_os = "macos", test))]
+#[cfg(target_os = "macos")]
 fn show_macos_notification(title: &str, description: &str) -> Result<()> {
     let title_esc = escape_applescript(title);
     let desc_esc = escape_applescript(description);
@@ -72,7 +72,7 @@ fn show_macos_notification(title: &str, description: &str) -> Result<()> {
     run_cmd("osascript", &["-e", &script], "macOS osascript notification")
 }
 
-#[cfg(any(target_os = "macos", test))]
+#[cfg(target_os = "macos")]
 fn show_macos_messagebox(title: &str, message: &str) -> Result<()> {
     let title_esc = escape_applescript(title);
     let msg_esc = escape_applescript(message);
@@ -148,6 +148,7 @@ fn run_cmd(prog: &str, args: &[&str], desc: &str) -> Result<()> {
     Ok(())
 }
 
+#[cfg(any(target_os = "macos", test))]
 fn escape_applescript(s: &str) -> String {
     s.replace('\\', "\\\\").replace('"', "\\\"")
 }
